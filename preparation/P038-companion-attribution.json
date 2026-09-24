@@ -1,0 +1,15 @@
+{
+  "change": "Replace Companion author placeholders with Michael Mislan; regenerate bibliography.",
+  "files": [
+    {
+      "path": "papers\\P038\\manuscript\\refs.bib",
+      "before_sha256": "244e6ef8db1e732d1783bfd5b8bc55ff8818f80f74276be94b4cc52e43af534a",
+      "after_sha256": "0e665057bef87b03bc9233b11eaf9de91d282360068c42c19a4fa26d55eabdae"
+    },
+    {
+      "path": "papers\\P038\\manuscript\\main.bbl",
+      "before_sha256": "4b70def37ca3d0b53df0b1e18d19a9bdf0a38342e7ea2a1a3f3cac042a2b0304",
+      "after_sha256": "964a7872e3065bec49735adb8885052faa693066940800096fcc3488c4a71ad6"
+    }
+  ]
+}

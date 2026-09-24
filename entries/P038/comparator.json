@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Registry.P038.Challenge",
+  "solution_module": "Registry.P038.Solution",
+  "theorem_names": [
+    "FutileCycle.resolution",
+    "FutileCycle.positive_core_all_n",
+    "FutileCycle.negativeFive_core_all_n"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

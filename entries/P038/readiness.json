@@ -1,0 +1,23 @@
+{
+  "paper": "P038",
+  "problems": [
+    18
+  ],
+  "historical_verification": "PASS",
+  "challenge": "COMPILES_TARGET_STATEMENT_ONLY",
+  "solution": "DRAFT_NOT_VERIFIED",
+  "target_compilation": "NOT_RUN",
+  "comparator": "NOT_RUN",
+  "independent_kernels": "NOT_RUN",
+  "statement_fidelity": "SOURCE_READ_AGENT_REVIEWED_VERIFICATION_PENDING",
+  "metadata_review": "AGENT_PREPARED",
+  "claim_evidence": "entries/P038/CLAIM-EVIDENCE.md",
+  "scope_gap": false,
+  "publication": "NOT_AUTHORIZED",
+  "submission": "NOT_AUTHORIZED",
+  "selected_declarations": [
+    "FutileCycle.resolution",
+    "FutileCycle.positive_core_all_n",
+    "FutileCycle.negativeFive_core_all_n"
+  ]
+}

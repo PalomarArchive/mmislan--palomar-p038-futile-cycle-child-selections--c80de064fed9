@@ -1,0 +1,9 @@
+# Child-selection determinants and minimally unstable children of both signs in n-site sequential distributive futile cycles
+
+Michael Mislan
+
+Vassena and Stadler conjectured that in the n-site sequential distributive futile cycle every invertible child-selection matrix has determinant ±1 and that only unstable-positive cores of the two-site shapes occur. A child selection assigns to each chosen species a distinct reaction in which it is a reactant; its matrix collects the corresponding stoichiometric coefficients, so restrictions are principal submatrices. A matrix is unstable if it has an eigenvalue with positive real part, and minimally unstable if it is unstable while no proper principal submatrix is. For every n, every child-selection matrix has determinant 0, 1 or -1. For every n ≥ 3 there is a minimally unstable six-species child with determinant 1 = (-1)^6, so a minimally unstable k-species child need not have the unstable-positive sign (-1)^(k-1). For every n ≥ 2 there is a minimally unstable child with 2n+1 species and determinant 1 = (-1)^(2n), whose proper principal submatrices remain not unstable after every positive diagonal column scaling; hence minimally unstable children with the positive sign have unbounded size. For every n ≥ 3 there is also a five-species child that becomes unstable under some positive column scaling while each of its proper principal submatrices stays not unstable under every such scaling.
+
+[Formal statements](Registry/P038/Challenge.lean) · [Proof](Registry/P038/Solution.lean) · [Manuscript](papers/P038/paper.pdf) · [Metadata](entries/P038/formalization.yaml) · [Claim correspondence](entries/P038/CLAIM-EVIDENCE.md)
+
+Lean and Mathlib are pinned by `lean-toolchain` and `lake-manifest.json`; the selected declarations and permitted axioms are in [the Comparator configuration](entries/P038/comparator.json).
