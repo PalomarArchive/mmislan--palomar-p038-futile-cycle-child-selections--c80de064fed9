@@ -29,6 +29,6 @@ theorem negativeChildAt_matrix (n : ℕ) (hn : 3 ≤ n) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     norm_num [Child.matrix, negativeChildAt, negativeSpeciesAt, negativeReactionsAt,
-      negativeMatrix, stoich, reactant, product, futile] <;> simp
+      negativeMatrix, stoich, reactant, product, futile]
 
 end FutileCycle

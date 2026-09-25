@@ -37,16 +37,13 @@ theorem positive_source_flower (n : ℕ) (hn : 2 ≤ n) (i j : PositiveIndex n) 
       by_cases h0 : i.val=0
       · simp only [ite_eq_left h0]
         norm_num [stoich, product, reactant, futile]
-        simp
       · simp only [ite_eq_right h0]
         by_cases ho : i.val%2=1
         · simp only [ite_eq_left ho]
           have hv : (i.val+1)/2 ≠ 0 := by omega
           norm_num [stoich, product, reactant, futile, Fin.ext_iff, hv]
-          simp
         · simp only [ite_eq_right ho]
           norm_num [stoich, product, reactant, futile]
-          simp
   | inr i =>
     cases j with
     | inl j =>

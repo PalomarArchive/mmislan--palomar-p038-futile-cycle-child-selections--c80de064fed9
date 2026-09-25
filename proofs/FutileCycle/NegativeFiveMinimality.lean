@@ -78,7 +78,7 @@ theorem negativeFive_padded_no_rhp (p : Fin 5 → Prop) [DecidablePred p]
     have hs := norm_lt_of_amplifier _ _ _ (ha 2) hh he2
     linarith
   have hall (i : Fin 5) : u i=0 := by
-    fin_cases i <;> change u _ = 0
+    fin_cases i
     · exact hzero
     · change u 1 = 0
       apply norm_le_zero_iff.mp; rw [htwo,norm_zero] at h42; linarith

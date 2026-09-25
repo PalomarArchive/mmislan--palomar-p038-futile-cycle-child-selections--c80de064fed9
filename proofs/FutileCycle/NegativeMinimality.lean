@@ -55,9 +55,10 @@ theorem negative_mask_no_rhp (m : Fin 64) (hm : m ≠ 63)
   · let F : Matrix (Fin 6) (Fin 6) ℤ →+* Matrix (Fin 6) (Fin 6) ℂ :=
       (Int.castRingHom ℂ).mapMatrix
     have hh := congrArg F (negativeMasked_annihilator m h31 hm)
+    have hF : F (negativeMasked m) = negativeMaskedComplex m := rfl
     have hA : (negativeMaskedComplex m)^2 * (negativeMaskedComplex m+1)^4 *
         (negativeMaskedComplex m+2)^2 = 0 := by
-      simpa only [map_mul, map_pow, map_add, map_one, map_ofNat, map_zero] using hh
+      simpa only [map_mul, map_pow, map_add, map_one, map_ofNat, map_zero, hF] using hh
     exact annihilator_no_rhp _ hA z v hv he
 
 theorem negative_principal_no_rhp (p : Fin 6 → Prop) [DecidablePred p]
