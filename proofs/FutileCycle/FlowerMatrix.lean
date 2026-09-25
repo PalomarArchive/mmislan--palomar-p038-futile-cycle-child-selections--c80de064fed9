@@ -20,7 +20,7 @@ def flowerMatrix (k : ℕ) : Matrix (FlowerIndex k) (FlowerIndex k) ℤ :=
 theorem cycleReduced_det (k : ℕ) : (cycleReduced k).det = (-1)^k := by
   rw [det_succ_row_zero]
   have hminor : ((cycleReduced k).submatrix Fin.succ (Fin.last k).succAbove).det = 1 := by
-    rw [det_of_upperTriangular]
+    rw [det_of_isUpperTriangular]
     · simp [cycleReduced, submatrix, Fin.ext_iff]
     · intro i j hij
       change j < i at hij

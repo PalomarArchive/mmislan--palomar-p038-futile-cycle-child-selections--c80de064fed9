@@ -57,7 +57,7 @@ theorem positive_padded_scaled_no_rhp (n : ℕ) (hn : 2 ≤ n)
         padded (fun i j => flowerComplex (2*n-1) i j * (d j:ℂ)) p i j *
         (positiveSign n j:ℂ) := by
     by_cases hij : p i ∧ p j
-    · simp only [padded, if_pos hij, complexify, rightScale, Complex.ofReal_mul]
+    · simp only [padded, ite_eq_left hij, complexify, rightScale, Complex.ofReal_mul]
       change complexify (positiveRealMatrix n hn) i j * (d j:ℂ) = _
       rw [positive_complex_entry]
       ring

@@ -19,5 +19,11 @@
     "FutileCycle.resolution",
     "FutileCycle.positive_core_all_n",
     "FutileCycle.negativeFive_core_all_n"
-  ]
+  ],
+  "target_repairs": "PREPARED_NOT_COMPILED",
+  "target_repair_records": [
+    "preparation/repairs/2026-09-25/MECHANICAL.json",
+    "preparation/repairs/2026-09-25/G4.json"
+  ],
+  "previous_target_run": "FAILED (preparation/verification/remaining-submit-ready)"
 }

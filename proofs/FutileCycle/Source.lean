@@ -7,7 +7,7 @@ abbrev Species (S E C : Type*) := S ⊕ (E ⊕ C)
 
 inductive Direction
   | bind | unbind | convert
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
 
 abbrev Reaction (C : Type*) := C × Direction
 

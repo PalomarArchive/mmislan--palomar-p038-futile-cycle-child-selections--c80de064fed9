@@ -23,7 +23,6 @@ theorem annihilator_no_rhp {I : Type*} [Fintype I] [DecidableEq I]
   have h2 : (A+2) *ᵥ v = (z+2) • v := by
     simp [add_mulVec, he, add_smul, ofNat_mulVec]
   have hp := congrArg (fun M : Matrix I I ℂ => M *ᵥ v) hA
-  dsimp only at hp
   simp only [← mulVec_mulVec] at hp
   rw [eigen_mulVec_pow _ _ _ h2] at hp
   simp only [mulVec_smul] at hp

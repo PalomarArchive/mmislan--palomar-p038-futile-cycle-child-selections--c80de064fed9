@@ -63,8 +63,8 @@ theorem positive_supported (n : ℕ) (hn : 2 ≤ n) (i : PositiveIndex n) :
     by_cases ho : i.val%2=1
     · by_cases hl : i.val=2*n-1
       · have hv : (i.val+1)/2=n := by omega
-        simp only [positiveSpecies, positiveReactions, if_neg h0, if_pos ho,
-          dif_pos hl]
+        simp only [positiveSpecies, positiveReactions, ite_eq_right h0, ite_eq_left ho,
+          dite_eq_left hl]
         norm_num [reactant, futile, Fin.ext_iff, hv, show n-1+1=n by omega]
       · simp [positiveSpecies, positiveReactions, h0, ho, hl, reactant, futile]
     · simp [positiveSpecies, positiveReactions, h0, ho, reactant]
