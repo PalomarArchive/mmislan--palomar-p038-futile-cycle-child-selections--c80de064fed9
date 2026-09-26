@@ -1,9 +1,51 @@
-# Child-selection determinants and minimally unstable children of both signs in n-site sequential distributive futile cycles
+# P038: Child-selection determinants and unstable cores in sequential distributive futile cycles
 
-Vassena and Stadler conjectured that in the n-site sequential distributive futile cycle every invertible child-selection matrix has determinant ±1 and that only unstable-positive cores of the two-site shapes occur. A child selection assigns to each chosen species a distinct reaction in which it is a reactant; its matrix collects the corresponding stoichiometric coefficients, so restrictions are principal submatrices. A matrix is unstable if it has an eigenvalue with positive real part, and minimally unstable if it is unstable while no proper principal submatrix is. For every n, every child-selection matrix has determinant 0, 1 or -1. For every n ≥ 3 there is a minimally unstable six-species child with determinant 1 = (-1)^6, so a minimally unstable k-species child need not have the unstable-positive sign (-1)^(k-1). For every n ≥ 2 there is a minimally unstable child with 2n+1 species and determinant 1 = (-1)^(2n), whose proper principal submatrices remain not unstable after every positive diagonal column scaling; hence minimally unstable children with the positive sign have unbounded size. For every n ≥ 3 there is also a five-species child that becomes unstable under some positive column scaling while each of its proper principal submatrices stays not unstable under every such scaling.
+Author: Michael Mislan.
 
-[Challenge](../../Registry/P038/Challenge.lean) · [Solution](../../Registry/P038/Solution.lean) · [Comparator](comparator.json) · [Manuscript](../../papers/P038/paper.pdf) · [Claim correspondence](CLAIM-EVIDENCE.md)
+Literature problem numbers: 18.
 
-## Evidence
+For every `n`, every child-selection matrix of the n-site sequential distributive
+futile cycle has determinant 0, 1 or -1. For `n ≥ 3` the cycle contains a
+six-species child that is minimally unstable at unit rates with determinant 1,
+the unstable-negative sign. For `n ≥ 2` it contains a `(2n+1)`-species child with
+determinant 1, the unstable-positive sign. That child is minimally unstable, and
+its proper restrictions stay nonunstable under every positive column scaling.
+The Vassena–Stadler determinant assertion therefore holds, while the structural
+assertion fails. For `n ≥ 3` there is also a five-species D-unstable core.
+"Unstable" means at least one eigenvalue with positive real part. No exact root
+count is formalized.
 
-Historical Lean 4.30.0 receipts match the current proof sources. The Challenge compiled statement-only on the pinned target (its source bytes are unchanged). No Lean was run to prepare this snapshot. On the pinned target (Lean 4.35.0-rc2 with the pinned Mathlib), the Solution build, exact Comparator comparison and kernel checks of this snapshot are pending; the Palomar cloud check binds the published commit.
+[Companion manuscript](../../papers/P038/paper.pdf) · [Metadata](formalization.yaml) · [Readiness](readiness.json) · [Claim-to-evidence](CLAIM-EVIDENCE.md)
+
+## Candidate declarations for selection review
+
+These are an inventory, not a claim that every declaration will be registered.
+
+- `FutileCycle.allN_child_det`
+- `FutileCycle.child_det_bound`
+- `FutileCycle.negativeFive_core_all_n`
+- `FutileCycle.negativeFive_scaled_unstable`
+- `FutileCycle.positive_all_rates`
+- `FutileCycle.positive_all_rates_minimal`
+- `FutileCycle.resolution`
+- `FutileCycle.positive_core_all_n`
+- `FutileCycle.negative_core_all_n`
+
+## Statement draft
+
+[Challenge](../../Registry/P038/Challenge.lean) · [Solution](../../Registry/P038/Solution.lean) · [Comparator](comparator.json)
+
+The Challenge and Solution compile on the target toolchain. Comparator, con-ron,
+NanoDa and Lean default-kernel verification pass. The selected declarations are:
+
+- `FutileCycle.resolution`
+- `FutileCycle.positive_core_all_n`
+- `FutileCycle.negativeFive_core_all_n`
+
+## Companion-paper scope
+
+The manuscript's exact Routh root counts, the determinant of the five-species core
+and its strict unit-rate stability are not part of the selected statements. The
+return equation, rate comparisons, asymptotics and kinetic realization are
+conventional. Target-toolchain verification is recorded separately from the
+historical Lean 4.30.0 receipts.

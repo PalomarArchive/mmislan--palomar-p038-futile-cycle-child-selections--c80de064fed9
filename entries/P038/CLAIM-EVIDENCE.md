@@ -1,12 +1,13 @@
 # P038: claim-to-evidence correspondence
 
-Source-reading review dated 2026-09-24. No Lean was executed for this review.
+Source-reading review dated 2026-09-24; target verification completed 2026-09-26.
 
 This is an agent-assisted reading of `Registry/P038/Challenge.lean`, the proof
 sources imported by `Registry/P038/Solution.lean`, and the companion manuscript.
-It is not an independent human review. Target-toolchain Solution compilation,
-Comparator comparison and independent kernel checks are pending
-(`readiness.json`: `NOT_RUN`).
+It is not an independent human review. Target-toolchain Challenge and Solution
+compilation, Comparator comparison, con-ron, NanoDa and Lean default-kernel
+checks passed. The exact immutable-candidate receipt is maintained under
+`preparation/verification/remaining-submit-ready/`.
 
 ## Common setting (Challenge definitions)
 
@@ -38,9 +39,9 @@ Its matrix is `stoich (species i) (reaction j)`, so restrictions are principal.
 
 | Declaration | Exact formal content | Informal claim | Manuscript | Evidence |
 |---|---|---|---|---|
-| `FutileCycle.resolution` | A conjunction of five statements. (1) `DeterminantClaim`: for every `n : ℕ` (including `n = 0`), every finite `I : Type` and every child of `futile n`, the determinant is `0`, `1` or `-1`. (2) For every `n ≥ 3` there is a `Fin 6` child with `det = 1` and a `MinimalUnstable` matrix. (3) For every `n ≥ 2` there is a `PositiveIndex n` child with `det = 1` and a `MinimalUnstable` matrix. (4) `¬AllPositiveClaim`. (5) `∀ B, ¬BoundedPositiveClaim B`. | (C2) holds in a strengthened form. (C1) fails: a six-species minimal unstable core has `det = 1 = (-1)^6`, the negative sign, for `n ≥ 3`. Minimal unstable cores with the positive sign have unbounded literal dimension `2n+1`. | Theorems 3.1 (futile-cycle case), 3.2 and 3.3 (existence and determinant); Corollary 3.5 | Historical Lean 4.30.0 receipt `migration/historical-receipts/b804613b09e644cf4e23.json`. Its 29 recorded source hashes match the current files. Recorded axioms: `propext`, `Quot.sound`, `Classical.choice`. |
-| `FutileCycle.positive_core_all_n` | For every `n ≥ 2` there is a child `J` of `futile n` on `PositiveIndex n` with `det = 1`, a `MinimalUnstable` matrix, and `DNonUnstable` for every proper principal submatrix. | For `n ≥ 2` the `(2n+1)`-species child is an unstable-positive core at unit rates. Every proper restriction stays nonunstable under every positive column scaling, so the child is also a D-unstable core. | Theorem 3.3 (all-scaling minimality of proper restrictions; Proposition 6.5) | Same receipt as above, same recorded axioms. |
-| `FutileCycle.negativeFive_core_all_n` | For every `n ≥ 3` there is a child `J` of `futile n` on `Fin 5` whose matrix is `DUnstable` and whose proper principal submatrices are all `DNonUnstable`. | A five-species D-unstable core exists for every `n ≥ 3`. | Theorem 3.4 (D-instability and D-nonunstable restrictions) | Historical Lean 4.30.0 receipt `migration/historical-receipts/c1fa2398e55d0ff58fcd.json`. Its 22 recorded source hashes match the current files. Recorded axioms: `propext`, `Quot.sound`, `Classical.choice`. |
+| `FutileCycle.resolution` | A conjunction of five statements. (1) `DeterminantClaim`: for every `n : ℕ` (including `n = 0`), every finite `I : Type` and every child of `futile n`, the determinant is `0`, `1` or `-1`. (2) For every `n ≥ 3` there is a `Fin 6` child with `det = 1` and a `MinimalUnstable` matrix. (3) For every `n ≥ 2` there is a `PositiveIndex n` child with `det = 1` and a `MinimalUnstable` matrix. (4) `¬AllPositiveClaim`. (5) `∀ B, ¬BoundedPositiveClaim B`. | (C2) holds in a strengthened form. (C1) fails: a six-species minimal unstable core has `det = 1 = (-1)^6`, the negative sign, for `n ≥ 3`. Minimal unstable cores with the positive sign have unbounded literal dimension `2n+1`. | Theorems 3.1 (futile-cycle case), 3.2 and 3.3 (existence and determinant); Corollary 3.5 | Target-toolchain build, Comparator and independent-kernel checks passed. The matching historical Lean 4.30.0 receipt is `migration/historical-receipts/b804613b09e644cf4e23.json`; its 29 recorded source hashes match the current proof sources. Recorded axioms: `propext`, `Quot.sound`, `Classical.choice`. |
+| `FutileCycle.positive_core_all_n` | For every `n ≥ 2` there is a child `J` of `futile n` on `PositiveIndex n` with `det = 1`, a `MinimalUnstable` matrix, and `DNonUnstable` for every proper principal submatrix. | For `n ≥ 2` the `(2n+1)`-species child is an unstable-positive core at unit rates. Every proper restriction stays nonunstable under every positive column scaling, so the child is also a D-unstable core. | Theorem 3.3 (all-scaling minimality of proper restrictions; Proposition 6.5) | Same target receipt and recorded axioms. |
+| `FutileCycle.negativeFive_core_all_n` | For every `n ≥ 3` there is a child `J` of `futile n` on `Fin 5` whose matrix is `DUnstable` and whose proper principal submatrices are all `DNonUnstable`. | A five-species D-unstable core exists for every `n ≥ 3`. | Theorem 3.4 (D-instability and D-nonunstable restrictions) | Same target receipt and recorded axioms. The matching historical Lean 4.30.0 receipt is `migration/historical-receipts/c1fa2398e55d0ff58fcd.json`; its 22 recorded source hashes match the current proof sources. |
 
 The Challenge does not state these companion claims:
 
@@ -99,8 +100,9 @@ quotation of Example D and did not read the primary supplement directly.
   rate comparisons (Corollaries 7.2 and 7.3), asymptotics of the unit-rate
   eigenvalue (Proposition 7.4), and the saturating-kinetic realization of the
   full network (Proposition 8.1).
-- The historical receipts use Lean 4.30.0. They are extracts, not new
-  verification, and do not establish target-toolchain success.
+- The historical receipts use Lean 4.30.0. Target-toolchain success is established
+  separately by the immutable-candidate receipt under
+  `preparation/verification/remaining-submit-ready/`.
 - `preparation/P038-companion-attribution.json` records only a manuscript
   bibliography regeneration (`refs.bib`, `main.bbl`) replacing author placeholders
   with Michael Mislan. It does not touch Lean sources or theorem statements.

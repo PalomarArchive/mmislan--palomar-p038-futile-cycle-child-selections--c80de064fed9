@@ -1,8 +1,8 @@
 {
   "version": "v0.4",
   "project": {
-    "name": "Child-selection determinants and minimally unstable children of both signs in n-site sequential distributive futile cycles",
-    "description": "Vassena and Stadler conjectured that in the n-site sequential distributive futile cycle every invertible child-selection matrix has determinant ±1 and that only unstable-positive cores of the two-site shapes occur. A child selection assigns to each chosen species a distinct reaction in which it is a reactant; its matrix collects the corresponding stoichiometric coefficients, so restrictions are principal submatrices. A matrix is unstable if it has an eigenvalue with positive real part, and minimally unstable if it is unstable while no proper principal submatrix is. For every n, every child-selection matrix has determinant 0, 1 or -1. For every n ≥ 3 there is a minimally unstable six-species child with determinant 1 = (-1)^6, so a minimally unstable k-species child need not have the unstable-positive sign (-1)^(k-1). For every n ≥ 2 there is a minimally unstable child with 2n+1 species and determinant 1 = (-1)^(2n), whose proper principal submatrices remain not unstable after every positive diagonal column scaling; hence minimally unstable children with the positive sign have unbounded size. For every n ≥ 3 there is also a five-species child that becomes unstable under some positive column scaling while each of its proper principal submatrices stays not unstable under every such scaling.",
+    "name": "Child-selection determinants and unstable cores in sequential distributive futile cycles",
+    "description": "In the n-site sequential distributive futile cycle, every child-selection matrix has determinant 0, 1 or -1, for every n. For every n >= 3 the cycle contains a six-species child whose matrix is minimally unstable at unit rates with determinant 1, the unstable-negative sign. For every n >= 2 it contains a (2n+1)-species child with determinant 1, the unstable-positive sign, that is minimally unstable, and whose proper restrictions stay nonunstable under every positive column scaling. Hence the Vassena-Stadler determinant assertion holds, while the assertion that only boundedly sized unstable-positive cores occur fails. For every n >= 3 there is also a five-species D-unstable core: some positive column scaling makes it unstable, and every proper restriction is D-nonunstable.",
     "authors": [
       "Michael Mislan"
     ],
@@ -31,7 +31,7 @@
       ],
       "type": "paper",
       "relationship": "formalizes",
-      "note": "Companion manuscript. Theorem 3.1 (futile-cycle case; determinant 0 or ±1), Theorem 3.2 (existence and determinant of the six-species minimal core, without the exact root count), Theorem 3.3 (the (2n+1)-species family: determinant, unit-rate minimal instability and D-nonunstable proper restrictions), Theorem 3.4 (D-instability and D-nonunstable restrictions of the five-species child, without det B = -1, unit-rate stability or the root count) and Corollary 3.5. Theorem 7.1, Corollaries 7.2 and 7.3, Proposition 7.4 and Proposition 8.1 are not formalized.",
+      "note": "Companion manuscript, Theorem 3.1 (futile-cycle case), Theorem 3.2 (existence and determinant of the six-species core), Theorem 3.3, Theorem 3.4 (D-instability and D-nonunstable restrictions of the five-species core) and Corollary 3.5. The exact unstable-root counts, Theorem 7.1, Proposition 7.4 and Proposition 8.1 are conventional and not formalized.",
       "location": "papers/P038/paper.pdf"
     },
     {
@@ -48,7 +48,7 @@
     }
   ],
   "status": {
-    "scope": "For the literal n-site sequential distributive futile-cycle network futile n (substrates Fin (n+1), enzymes Bool, intermediates Bool × Fin n, bind/unbind/convert reactions) with owner-fixed child selections, so that restrictions are principal submatrices: every child matrix has determinant 0, 1 or -1 for every n, including n = 0. For every n >= 3 there is a Fin 6 child with determinant 1 that is minimally unstable at unit rates (Hurwitz unstable, every proper principal submatrix, including the empty one, Hurwitz nonpositive). For every n >= 2 there is a child on PositiveIndex n (2n+1 elements) with determinant 1 that is minimally unstable at unit rates and whose proper principal submatrices are D-nonunstable. The claim that every minimally unstable child on I has determinant (-1)^(|I|-1) is false, and no bound B on the literal size of minimally unstable children with that determinant holds. For every n >= 3 there is a Fin 5 child that is D-unstable with all proper principal submatrices D-nonunstable. Unstable means existence of an eigenvalue with positive real part; the number of such eigenvalues is not part of the statements.",
+    "scope": "For the literal n-site futile-cycle network with principal (owner-fixed) child selections: all child determinants lie in {0, 1, -1} for every n. For every n >= 3 there is a Fin 6 child with determinant 1 that is unstable at unit rates with all proper principal submatrices nonunstable. For every n >= 2 there is a (2n+1)-species child with determinant 1, minimally unstable at unit rates, whose proper principal submatrices are D-nonunstable. The claim that every minimal unstable child has determinant (-1)^(k-1) is false, and literal sizes of such positive-sign children are unbounded. For every n >= 3 there is a Fin 5 child that is D-unstable with all proper principal submatrices D-nonunstable. Instability means at least one eigenvalue with positive real part; no exact count of unstable eigenvalues is formalized.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -70,10 +70,10 @@
   },
   "review": {
     "status": "agent-reviewed",
-    "notes": "A source-reading correspondence review is in entries/P038/CLAIM-EVIDENCE.md. Historical Lean 4.30.0 receipts match the current proof sources; target-toolchain Solution compilation, Comparator comparison and independent kernel checks are pending. This is not an independent human review."
+    "notes": "A source-reading correspondence review is in entries/P038/CLAIM-EVIDENCE.md. Historical Lean 4.30.0 receipts match the current proof sources. Target-toolchain Challenge and Solution compilation, Comparator comparison, con-ron, NanoDa and Lean default-kernel checks passed. This is not an independent human review."
   },
   "fidelity": {
-    "divergences": "Child selections are formalized with owner-fixed columns, so restrictions are principal submatrices, and empty or singular selections are included. The determinant theorem is selected only for the futile cycle, for every n including n = 0, and for index types in Type; the manuscript's general enzyme-conversion-system version is not selected. Instability is existence of an eigenvalue with positive real part; nonunstable allows imaginary-axis roots. The six-species refutation uses unit-rate minimal instability (MinimalUnstable), not D-minimality; its independence from n and its non-D-minimality are not stated. The positive family's statement gives unit-rate minimal instability plus D-nonunstable proper restrictions; D-instability of the whole child follows from unit scaling, but the manuscript's statement that A_n D has a positive real eigenvalue for every positive D (positive_all_rates) and A_2 = S2 are not selected. The five-species child's determinant (det B = -1), hence its negative sign, and its strict Hurwitz stability at unit scaling are not part of negativeFive_core_all_n; the abstract therefore describes it without a sign. The manuscript's exact root counts (two unstable eigenvalues forming a nonreal pair in Theorems 3.2 and 3.4) are not formalized. Unboundedness concerns literal species counts, not templates modulo contraction. The kinetic, rate and asymptotic results (Theorem 7.1, Corollaries 7.2 and 7.3, Proposition 7.4, Proposition 8.1) are outside the formal scope. The Vassena-Stadler conjecture wording is taken from the companion manuscript's quotation of Supplementary Example D."
+    "divergences": "Child selections are formalized with owner-fixed columns, so restrictions are principal submatrices, and empty or singular selections are included. The determinant theorem is selected only for the futile cycle, for every n including n = 0; the manuscript's general enzyme-conversion-system version is not selected. Instability is existence of an eigenvalue with positive real part; nonunstable allows imaginary-axis roots. The six-species refutation uses unit-rate minimal instability. The five-species D-unstable core's determinant, and hence its negative sign, is not part of the selected statement. Unboundedness concerns literal species counts, not templates modulo contraction. Exact root counts, the correspondence A_2 = S2, and the kinetic, rate and asymptotic results are outside the formal scope."
   },
   "alignment": {
     "namespace": "FutileCycle",
@@ -83,21 +83,21 @@
         "lean": "FutileCycle.resolution",
         "module": "Registry.P038.Challenge",
         "status": "proved",
-        "note": "Five-part conjunction. The six-species core is for n >= 3 and the positive family for n >= 2. Unit-rate minimality. Historical receipt only; target verification pending."
+        "note": "Five-part conjunction. The six-species core is for n >= 3 and the positive family for n >= 2. Unit-rate minimality. Target verification passed."
       },
       {
         "source": "Theorem 3.3 with Proposition 6.5",
         "lean": "FutileCycle.positive_core_all_n",
         "module": "Registry.P038.Challenge",
         "status": "partial",
-        "note": "For n >= 2: determinant 1, minimal instability and D-nonunstable proper restrictions. The positive real eigenvalue of A_n D for every D and A_2 = S2 are not in this statement. Historical receipt only; target verification pending."
+        "note": "For n >= 2: determinant 1, minimal instability and D-nonunstable proper restrictions. The positive real eigenvalue of A_n D for every D and A_2 = S2 are not in this statement. Target verification passed."
       },
       {
         "source": "Theorem 3.4",
         "lean": "FutileCycle.negativeFive_core_all_n",
         "module": "Registry.P038.Challenge",
         "status": "partial",
-        "note": "For n >= 3: D-unstable with D-nonunstable proper restrictions. det B = -1, strict stability at unit scaling and the exact count of two unstable roots are not in this statement. Historical receipt only; target verification pending."
+        "note": "For n >= 3: D-unstable with D-nonunstable proper restrictions. det B = -1, strict stability at unit scaling and the exact count of two unstable roots are not in this statement. Target verification passed."
       }
     ]
   }

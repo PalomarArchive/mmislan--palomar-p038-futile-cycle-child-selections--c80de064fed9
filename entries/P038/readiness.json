@@ -20,9 +20,11 @@
     "FutileCycle.positive_core_all_n",
     "FutileCycle.negativeFive_core_all_n"
   ],
-  "target_repairs": "BUILDS_LOCALLY_RECEIPT_PENDING",
+  "target_repairs": "PREPARED_NOT_COMPILED",
   "target_repair_records": [
-    "preparation/repairs/2026-09-25/RUN-FIXES.json"
+    "preparation/repairs/2026-09-25/RUN-FIXES.json",
+    "preparation/repairs/2026-09-25/P082-EVIDENCE-RECONCILIATION.json",
+    "preparation/repairs/2026-09-26/VERIFY-P038.json"
   ],
   "previous_target_run": "FAILED (preparation/verification/remaining-submit-ready)"
 }
