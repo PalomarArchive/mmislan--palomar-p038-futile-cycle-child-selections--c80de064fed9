@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Registry.P038.Challenge",
+  "solution_module": "Registry.P038.Solution",
+  "theorem_names": [
+    "FutileCycle.resolution",
+    "FutileCycle.positive_core_all_n",
+    "FutileCycle.negativeFive_core_all_n"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+    ],
+    "con-ron": [
+      "/root/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/con-ron"
+    ]
+  }
+}
