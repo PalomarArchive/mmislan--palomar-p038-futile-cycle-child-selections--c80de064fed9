@@ -55,6 +55,7 @@ structure ConversionSystem (S E C : Type*) where
   output : C → S
   enzyme : C → E
 
+section
 variable {S E C : Type*} [DecidableEq S] [DecidableEq E] [DecidableEq C]
 
 def reactant (N : ConversionSystem S E C) (x : Species S E C)
@@ -89,6 +90,7 @@ def futile (n : ℕ) : ConversionSystem (Fin (n+1)) Bool (Bool × Fin n) where
   output c := if c.1 then c.2.castSucc else c.2.succ
   enzyme c := c.1
 
+end
 open DUnstableCores
 
 def MinimalUnstable {I : Type*} [Fintype I] [DecidableEq I]
