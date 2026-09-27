@@ -1,13 +1,6 @@
-# P038: claim-to-evidence correspondence
+# P038: theorem and literature correspondence
 
-Source-reading review dated 2026-09-24; target verification completed 2026-09-26.
-
-This is an agent-assisted reading of `Registry/P038/Challenge.lean`, the proof
-sources imported by `Registry/P038/Solution.lean`, and the companion manuscript.
-It is not an independent human review. Target-toolchain Challenge and Solution
-compilation, Comparator comparison, con-ron, NanoDa and Lean default-kernel
-checks passed. The exact immutable-candidate receipt is maintained under
-`preparation/verification/remaining-submit-ready/`.
+The three selected theorems passed exact statement comparison and verification by con-ron, NanoDa and the Lean kernel on Lean 4.35.0-rc2. The verification report is in `preparation/verification/P038-release-candidate-run/result.json`.
 
 ## Common setting (Challenge definitions)
 
@@ -39,9 +32,9 @@ Its matrix is `stoich (species i) (reaction j)`, so restrictions are principal.
 
 | Declaration | Exact formal content | Informal claim | Manuscript | Evidence |
 |---|---|---|---|---|
-| `FutileCycle.resolution` | A conjunction of five statements. (1) `DeterminantClaim`: for every `n : ℕ` (including `n = 0`), every finite `I : Type` and every child of `futile n`, the determinant is `0`, `1` or `-1`. (2) For every `n ≥ 3` there is a `Fin 6` child with `det = 1` and a `MinimalUnstable` matrix. (3) For every `n ≥ 2` there is a `PositiveIndex n` child with `det = 1` and a `MinimalUnstable` matrix. (4) `¬AllPositiveClaim`. (5) `∀ B, ¬BoundedPositiveClaim B`. | (C2) holds in a strengthened form. (C1) fails: a six-species minimal unstable core has `det = 1 = (-1)^6`, the negative sign, for `n ≥ 3`. Minimal unstable cores with the positive sign have unbounded literal dimension `2n+1`. | Theorems 3.1 (futile-cycle case), 3.2 and 3.3 (existence and determinant); Corollary 3.5 | Target-toolchain build, Comparator and independent-kernel checks passed. The matching historical Lean 4.30.0 receipt is `migration/historical-receipts/b804613b09e644cf4e23.json`; its 29 recorded source hashes match the current proof sources. Recorded axioms: `propext`, `Quot.sound`, `Classical.choice`. |
+| `FutileCycle.resolution` | A conjunction of five statements. (1) `DeterminantClaim`: for every `n : ℕ` (including `n = 0`), every finite `I : Type` and every child of `futile n`, the determinant is `0`, `1` or `-1`. (2) For every `n ≥ 3` there is a `Fin 6` child with `det = 1` and a `MinimalUnstable` matrix. (3) For every `n ≥ 2` there is a `PositiveIndex n` child with `det = 1` and a `MinimalUnstable` matrix. (4) `¬AllPositiveClaim`. (5) `∀ B, ¬BoundedPositiveClaim B`. | (C2) holds in a strengthened form. (C1) fails: a six-species minimal unstable core has `det = 1 = (-1)^6`, the negative sign, for `n ≥ 3`. Minimal unstable cores with the positive sign have unbounded literal dimension `2n+1`. | Theorems 3.1 (futile-cycle case), 3.2 and 3.3 (existence and determinant); Corollary 3.5 | Current full verification passed with only propext, Quot.sound and Classical.choice. |
 | `FutileCycle.positive_core_all_n` | For every `n ≥ 2` there is a child `J` of `futile n` on `PositiveIndex n` with `det = 1`, a `MinimalUnstable` matrix, and `DNonUnstable` for every proper principal submatrix. | For `n ≥ 2` the `(2n+1)`-species child is an unstable-positive core at unit rates. Every proper restriction stays nonunstable under every positive column scaling, so the child is also a D-unstable core. | Theorem 3.3 (all-scaling minimality of proper restrictions; Proposition 6.5) | Same target receipt and recorded axioms. |
-| `FutileCycle.negativeFive_core_all_n` | For every `n ≥ 3` there is a child `J` of `futile n` on `Fin 5` whose matrix is `DUnstable` and whose proper principal submatrices are all `DNonUnstable`. | A five-species D-unstable core exists for every `n ≥ 3`. | Theorem 3.4 (D-instability and D-nonunstable restrictions) | Same target receipt and recorded axioms. The matching historical Lean 4.30.0 receipt is `migration/historical-receipts/c1fa2398e55d0ff58fcd.json`; its 22 recorded source hashes match the current proof sources. |
+| `FutileCycle.negativeFive_core_all_n` | For every `n ≥ 3` there is a child `J` of `futile n` on `Fin 5` whose matrix is `DUnstable` and whose proper principal submatrices are all `DNonUnstable`. | A five-species D-unstable core exists for every `n ≥ 3`. | Theorem 3.4 (D-instability and D-nonunstable restrictions) | Same full verification report and permitted axioms. |
 
 The Challenge does not state these companion claims:
 
@@ -68,11 +61,8 @@ outside the formal scope (Remark 3.6, Appendix B).
 
 N. Vassena and P. F. Stadler, *Unstable cores are the source of instability in
 chemical reaction networks*, Proceedings of the Royal Society A 480 (2024),
-no. 2285, article 20230694, doi:10.1098/rspa.2023.0694; arXiv:2308.11486. The
-manuscript bibliography says that version 3 contains the supplementary material.
-Supplementary Example D treats the sequential distributive dual futile cycle. Its
-conjecture for the n-site cycle, as quoted in the companion manuscript
-(Section 2.4), has two parts:
+no. 2285, article 20230694, doi:10.1098/rspa.2023.0694; arXiv:2308.11486. Version 3 includes the supplementary material, which was read directly.
+Supplementary Example D treats the sequential distributive dual futile cycle. Its closing paragraph after equations (69)-(71) gives two conjectured properties of the n-site cycle:
 
 - (C1) Only unstable-positive cores appear, with matrices as S1 = S2 or S3.
 - (C2) `|det| = 1` for every invertible child-selection matrix.
@@ -82,8 +72,7 @@ enzyme-conversion-system version is not selected. The entry refutes (C1) at
 unit column rates in two ways. For `n ≥ 3` it gives a minimal unstable child with
 the negative determinant sign. For `n ≥ 2` it gives minimal unstable children
 with the positive sign and unbounded literal dimension. It also exhibits a
-five-species D-unstable core for `n ≥ 3`. This review relied on the manuscript's
-quotation of Example D and did not read the primary supplement directly.
+five-species D-unstable core for `n ≥ 3`. The source defines ordinary unstable cores by Hurwitz instability and proper-principal-submatrix minimality, separately from D-unstable cores. Thus the six-species ordinary unstable-negative core addresses its stated only-positive conjecture directly.
 
 ## Evidence boundary
 
@@ -100,9 +89,5 @@ quotation of Example D and did not read the primary supplement directly.
   rate comparisons (Corollaries 7.2 and 7.3), asymptotics of the unit-rate
   eigenvalue (Proposition 7.4), and the saturating-kinetic realization of the
   full network (Proposition 8.1).
-- The historical receipts use Lean 4.30.0. Target-toolchain success is established
-  separately by the immutable-candidate receipt under
-  `preparation/verification/remaining-submit-ready/`.
-- `preparation/P038-companion-attribution.json` records only a manuscript
-  bibliography regeneration (`refs.bib`, `main.bbl`) replacing author placeholders
-  with Michael Mislan. It does not touch Lean sources or theorem statements.
+
+Primary source: https://arxiv.org/html/2308.11486v3 (Supplementary Example D).

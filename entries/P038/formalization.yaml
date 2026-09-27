@@ -1,8 +1,8 @@
 {
   "version": "v0.4",
   "project": {
-    "name": "Child-selection determinants and unstable cores in sequential distributive futile cycles",
-    "description": "In the n-site sequential distributive futile cycle, every child-selection matrix has determinant 0, 1 or -1, for every n. For every n >= 3 the cycle contains a six-species child whose matrix is minimally unstable at unit rates with determinant 1, the unstable-negative sign. For every n >= 2 it contains a (2n+1)-species child with determinant 1, the unstable-positive sign, that is minimally unstable, and whose proper restrictions stay nonunstable under every positive column scaling. Hence the Vassena-Stadler determinant assertion holds, while the assertion that only boundedly sized unstable-positive cores occur fails. For every n >= 3 there is also a five-species D-unstable core: some positive column scaling makes it unstable, and every proper restriction is D-nonunstable.",
+    "name": "Determinants and unstable cores in sequential distributive phosphorylation",
+    "description": "Vassena and Stadler (arXiv:2308.11486v3, Supplementary Example D) conjectured that sequential distributive phosphorylation cycles have only unstable-positive cores and that every invertible child-selection matrix has determinant of absolute value one. We prove the determinant assertion and refute the restriction to unstable-positive cores. In the n-site cycle, every child-selection matrix has determinant 0, 1 or -1. For every n >= 3, a six-species child-selection matrix is minimally Hurwitz-unstable and has determinant 1, giving an unstable-negative core. For every n >= 2, there is an unstable-positive core on 2n+1 species, so their sizes are unbounded; every proper principal submatrix remains nonunstable under every positive column scaling. For every n >= 3, there is also a five-species D-unstable core: a positive column scaling makes it unstable, while every proper principal submatrix remains nonunstable under all such scalings.",
     "authors": [
       "Michael Mislan"
     ],
@@ -42,8 +42,8 @@
       ],
       "type": "paper",
       "relationship": "background",
-      "note": "Proceedings of the Royal Society A 480 (2024), no. 2285, article 20230694; arXiv:2308.11486 (the manuscript bibliography says version 3 contains the supplementary material). Supplementary Example D: the conjecture for the n-site sequential distributive futile cycle that only unstable-positive cores as S1 = S2 or S3 appear and that every invertible child-selection matrix has |det| = 1. Bibliographic data are from the manuscript bibliography; the Example D wording was taken from the manuscript's quotation.",
-      "id": "doi:10.1098/rspa.2023.0694",
+      "note": "Proceedings of the Royal Society A 480 (2024), 20230694. Supplementary Example D, closing paragraph after equations (69)-(71), conjectures that n-site futile cycles have only unstable-positive feedbacks with the displayed matrices and that every invertible child-selection matrix has determinant of absolute value one. Definitions 14 and 18 specify ordinary unstable cores and their determinant signs; Definition 16 treats D-unstable cores separately. Primary supplement checked directly.",
+      "id": "arxiv:2308.11486v3",
       "location": "https://arxiv.org/abs/2308.11486v3"
     }
   ],
@@ -66,11 +66,11 @@
         "models": []
       }
     ],
-    "notes": "AI-assisted development and submission preparation. Complete historical model identifiers are not available in the preserved records and are not inferred. Current source/statement review is agent-assisted; no independent human mathematical review is asserted."
+    "notes": "AI-assisted development and submission preparation. Historical model identifiers are unavailable."
   },
   "review": {
     "status": "agent-reviewed",
-    "notes": "A source-reading correspondence review is in entries/P038/CLAIM-EVIDENCE.md. Historical Lean 4.30.0 receipts match the current proof sources. Target-toolchain Challenge and Solution compilation, Comparator comparison, con-ron, NanoDa and Lean default-kernel checks passed. This is not an independent human review."
+    "notes": "The statements and their correspondence to the cited literature were reviewed with AI assistance; see entries/P038/CLAIM-EVIDENCE.md. Comparator and con-ron, NanoDa and Lean kernel verification passed on Lean 4.35.0-rc2. No independent human mathematical review is claimed."
   },
   "fidelity": {
     "divergences": "Child selections are formalized with owner-fixed columns, so restrictions are principal submatrices, and empty or singular selections are included. The determinant theorem is selected only for the futile cycle, for every n including n = 0; the manuscript's general enzyme-conversion-system version is not selected. Instability is existence of an eigenvalue with positive real part; nonunstable allows imaginary-axis roots. The six-species refutation uses unit-rate minimal instability. The five-species D-unstable core's determinant, and hence its negative sign, is not part of the selected statement. Unboundedness concerns literal species counts, not templates modulo contraction. Exact root counts, the correspondence A_2 = S2, and the kinetic, rate and asymptotic results are outside the formal scope."
@@ -83,21 +83,21 @@
         "lean": "FutileCycle.resolution",
         "module": "Registry.P038.Challenge",
         "status": "proved",
-        "note": "Five-part conjunction. The six-species core is for n >= 3 and the positive family for n >= 2. Unit-rate minimality. Target verification passed."
+        "note": "The exact selected content is described in CLAIM-EVIDENCE.md."
       },
       {
         "source": "Theorem 3.3 with Proposition 6.5",
         "lean": "FutileCycle.positive_core_all_n",
         "module": "Registry.P038.Challenge",
         "status": "partial",
-        "note": "For n >= 2: determinant 1, minimal instability and D-nonunstable proper restrictions. The positive real eigenvalue of A_n D for every D and A_2 = S2 are not in this statement. Target verification passed."
+        "note": "The exact selected content is described in CLAIM-EVIDENCE.md."
       },
       {
         "source": "Theorem 3.4",
         "lean": "FutileCycle.negativeFive_core_all_n",
         "module": "Registry.P038.Challenge",
         "status": "partial",
-        "note": "For n >= 3: D-unstable with D-nonunstable proper restrictions. det B = -1, strict stability at unit scaling and the exact count of two unstable roots are not in this statement. Target verification passed."
+        "note": "The exact selected content is described in CLAIM-EVIDENCE.md."
       }
     ]
   }

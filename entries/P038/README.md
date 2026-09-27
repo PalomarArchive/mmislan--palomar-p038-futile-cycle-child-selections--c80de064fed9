@@ -1,4 +1,4 @@
-# P038: Child-selection determinants and unstable cores in sequential distributive futile cycles
+# P038: Determinants and unstable cores in sequential distributive phosphorylation
 
 Author: Michael Mislan.
 
@@ -49,3 +49,6 @@ and its strict unit-rate stability are not part of the selected statements. The
 return equation, rate comparisons, asymptotics and kinetic realization are
 conventional. Target-toolchain verification is recorded separately from the
 historical Lean 4.30.0 receipts.
+## Verification
+
+The three selected theorems passed exact statement comparison and verification by con-ron, NanoDa and the Lean kernel on Lean 4.35.0-rc2. The verification report is in `preparation/verification/P038-release-candidate-run/result.json`.
