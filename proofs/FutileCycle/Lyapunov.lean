@@ -1,4 +1,8 @@
-import proofs.DUnstableCores.DScaling
+module
+
+public import proofs.DUnstableCores.DScaling
+
+@[expose] public section
 
 namespace FutileCycle
 open Matrix

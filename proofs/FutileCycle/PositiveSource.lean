@@ -1,4 +1,8 @@
-import proofs.FutileCycle.Source
+module
+
+public import proofs.FutileCycle.Source
+
+@[expose] public section
 
 namespace FutileCycle
 

@@ -1,4 +1,8 @@
-import proofs.FutileCycle.PrincipalAnnihilator
+module
+
+public import proofs.FutileCycle.PrincipalAnnihilator
+
+@[expose] public section
 
 namespace FutileCycle
 

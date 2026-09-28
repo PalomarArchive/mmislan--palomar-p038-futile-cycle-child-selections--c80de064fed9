@@ -1,4 +1,8 @@
-import proofs.FutileCycle.PartitionedDeterminant
+module
+
+public import proofs.FutileCycle.PartitionedDeterminant
+
+@[expose] public section
 
 namespace FutileCycle
 

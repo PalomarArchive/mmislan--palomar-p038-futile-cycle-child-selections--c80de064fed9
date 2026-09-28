@@ -1,5 +1,9 @@
-import proofs.FutileCycle.Lyapunov
-import proofs.FutileCycle.NegativeSpectrum
+module
+
+public import proofs.FutileCycle.Lyapunov
+public import proofs.FutileCycle.NegativeSpectrum
+
+@[expose] public section
 
 namespace FutileCycle
 noncomputable section

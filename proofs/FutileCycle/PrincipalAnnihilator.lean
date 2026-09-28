@@ -1,4 +1,8 @@
-import proofs.FutileCycle.NegativeWitness
+module
+
+public import proofs.FutileCycle.NegativeWitness
+
+@[expose] public section
 
 namespace FutileCycle
 

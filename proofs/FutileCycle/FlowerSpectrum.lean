@@ -1,5 +1,9 @@
-import proofs.FutileCycle.FlowerMatrix
-import proofs.DUnstableCores.DScaling
+module
+
+public import proofs.FutileCycle.FlowerMatrix
+public import proofs.DUnstableCores.DScaling
+
+@[expose] public section
 
 namespace FutileCycle
 noncomputable section

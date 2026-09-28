@@ -1,5 +1,9 @@
-import proofs.FutileCycle.AllNDeterminant
-import proofs.FutileCycle.PositiveCore
+module
+
+public import proofs.FutileCycle.AllNDeterminant
+public import proofs.FutileCycle.PositiveCore
+
+@[expose] public section
 
 namespace FutileCycle
 

@@ -1,6 +1,10 @@
-import proofs.FutileCycle.ReciprocalInstability
-import proofs.FutileCycle.NegativeCore
-import proofs.FutileCycle.FlowerScaledMinimality
+module
+
+public import proofs.FutileCycle.ReciprocalInstability
+public import proofs.FutileCycle.NegativeCore
+public import proofs.FutileCycle.FlowerScaledMinimality
+
+@[expose] public section
 
 namespace FutileCycle
 noncomputable section

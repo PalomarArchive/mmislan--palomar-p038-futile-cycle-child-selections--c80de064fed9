@@ -1,6 +1,10 @@
-import proofs.FutileCycle.NegativeMinimality
-import proofs.FutileCycle.NegativeEmbedding
-import proofs.FutileCycle.NegativeDeterminant
+module
+
+public import proofs.FutileCycle.NegativeMinimality
+public import proofs.FutileCycle.NegativeEmbedding
+public import proofs.FutileCycle.NegativeDeterminant
+
+@[expose] public section
 
 namespace FutileCycle
 open DUnstableCores

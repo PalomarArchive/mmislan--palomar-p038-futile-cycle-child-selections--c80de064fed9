@@ -1,4 +1,8 @@
-import proofs.FutileCycle.NegativeFive
+module
+
+public import proofs.FutileCycle.NegativeFive
+
+@[expose] public section
 
 namespace FutileCycle
 noncomputable section

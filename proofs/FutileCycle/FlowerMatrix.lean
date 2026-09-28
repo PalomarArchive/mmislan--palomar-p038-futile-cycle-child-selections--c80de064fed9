@@ -1,5 +1,9 @@
-import proofs.FutileCycle.IntermediateElimination
-import proofs.FutileCycle.FlowerMinimality
+module
+
+public import proofs.FutileCycle.IntermediateElimination
+public import proofs.FutileCycle.FlowerMinimality
+
+@[expose] public section
 
 namespace FutileCycle
 open Matrix

@@ -1,5 +1,9 @@
-import proofs.FutileCycle.PositiveSource
-import proofs.FutileCycle.FlowerMatrix
+module
+
+public import proofs.FutileCycle.PositiveSource
+public import proofs.FutileCycle.FlowerMatrix
+
+@[expose] public section
 
 namespace FutileCycle
 

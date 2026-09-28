@@ -1,5 +1,9 @@
-import proofs.FutileCycle.IncidenceDeterminant
-import proofs.FutileCycle.Source
+module
+
+public import proofs.FutileCycle.IncidenceDeterminant
+public import proofs.FutileCycle.Source
+
+@[expose] public section
 
 namespace FutileCycle
 

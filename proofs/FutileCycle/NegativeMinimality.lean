@@ -1,7 +1,11 @@
-import proofs.FutileCycle.MaskCoverage
-import proofs.FutileCycle.AnnihilatorSoundness
-import proofs.FutileCycle.PrincipalExtension
-import proofs.FutileCycle.ExceptionalRestriction
+module
+
+public import proofs.FutileCycle.MaskCoverage
+public import proofs.FutileCycle.AnnihilatorSoundness
+public import proofs.FutileCycle.PrincipalExtension
+public import proofs.FutileCycle.ExceptionalRestriction
+
+@[expose] public section
 
 namespace FutileCycle
 noncomputable section

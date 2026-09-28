@@ -1,7 +1,11 @@
-import proofs.FutileCycle.PositiveStructure
-import proofs.FutileCycle.FlowerScaledMinimality
-import proofs.FutileCycle.SignConjugacy
-import proofs.FutileCycle.NegativeCore
+module
+
+public import proofs.FutileCycle.PositiveStructure
+public import proofs.FutileCycle.FlowerScaledMinimality
+public import proofs.FutileCycle.SignConjugacy
+public import proofs.FutileCycle.NegativeCore
+
+@[expose] public section
 
 namespace FutileCycle
 noncomputable section

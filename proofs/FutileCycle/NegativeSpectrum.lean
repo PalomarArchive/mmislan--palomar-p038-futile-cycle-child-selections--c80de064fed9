@@ -1,6 +1,10 @@
-import proofs.FutileCycle.ReciprocalInstability
-import proofs.FutileCycle.NegativeWitness
-import proofs.DUnstableCores.DScaling
+module
+
+public import proofs.FutileCycle.ReciprocalInstability
+public import proofs.FutileCycle.NegativeWitness
+public import proofs.DUnstableCores.DScaling
+
+@[expose] public section
 
 namespace FutileCycle
 noncomputable section

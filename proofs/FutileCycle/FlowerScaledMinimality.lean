@@ -1,5 +1,9 @@
-import proofs.FutileCycle.FlowerSpectrum
-import proofs.FutileCycle.PrincipalExtension
+module
+
+public import proofs.FutileCycle.FlowerSpectrum
+public import proofs.FutileCycle.PrincipalExtension
+
+@[expose] public section
 
 namespace FutileCycle
 open Matrix

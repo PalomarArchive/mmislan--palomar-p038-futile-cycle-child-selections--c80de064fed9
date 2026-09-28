@@ -1,5 +1,9 @@
-import proofs.FutileCycle.ReducedColumns
-import proofs.FutileCycle.IntermediateElimination
+module
+
+public import proofs.FutileCycle.ReducedColumns
+public import proofs.FutileCycle.IntermediateElimination
+
+@[expose] public section
 
 namespace FutileCycle
 open Matrix
