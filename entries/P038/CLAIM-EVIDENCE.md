@@ -69,7 +69,7 @@ Supplementary Example D treats the sequential distributive dual futile cycle. It
 
 The entry proves (C2) for every `futile n`. The manuscript's general
 enzyme-conversion-system version is not selected. The entry refutes (C1) at
-unit column rates in two ways. For `n ≥ 3` it gives a minimal unstable child with
+unit column rates. For `n ≥ 3` it gives a minimal unstable child with
 the negative determinant sign. For `n ≥ 2` it gives minimal unstable children
 with the positive sign and unbounded literal dimension. It also exhibits a
 five-species D-unstable core for `n ≥ 3`. The source defines ordinary unstable cores by Hurwitz instability and proper-principal-submatrix minimality, separately from D-unstable cores. Thus the six-species ordinary unstable-negative core addresses its stated only-positive conjecture directly.
@@ -78,7 +78,7 @@ five-species D-unstable core for `n ≥ 3`. The source defines ordinary unstable
 
 - Unit-rate versus scaling-invariant cores: the negative-sign refutation of (C1)
   in `resolution` uses `MinimalUnstable` at unit rates. Under a D-unstable-core
-  reading of "unstable core", the formal negative witness is the five-species
+  reading of "unstable core", the selected D-unstable witness is the five-species
   core. Its determinant, and hence its negative sign, is not part of
   `negativeFive_core_all_n`. The unbounded positive family is a D-unstable core
   under either reading.
